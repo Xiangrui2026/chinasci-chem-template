@@ -1,0 +1,41 @@
+% Compile with XeLaTeX → BibTeX → XeLaTeX → XeLaTeX.
+\documentclass{chinasci-chem}
+\ChemIssue{2026}{0}{0}
+\ChemDates{2026-01-01}{2026-01-02}{2026-01-03}
+\ChemInfo{化学研究中的模型与数据}{示例作者}{示例大学化学系, 示例市 000000}{author@example.org}
+\ChemEN{Models and data in chemistry}{Sample Author}{Department of Chemistry, Example University, Sample City 000000, China}
+\renewcommand\ChemTopic{理论与计算化学}
+\renewcommand\ChemCredit{非官方排版示例}
+\renewcommand\ChemCitation{Author S. Models and data in chemistry. Example, 2026, 0: 1--\pageref*{LastPage}}
+\begin{document}
+\ChemFront{化学模型的检验需要可复现的数据。本文以势能与原子受力的关系为例，说明如何区分模型拟合和独立验证，并演示图表与引文的排版。}{计算化学；势能；原子受力}
+\begin{ChemColumns}
+\section{引言}
+原子间的相互作用可以用势能函数描述。神经网络势提供了一种从参考数据拟合势能面的途径\ChemCite{behler2007}。
+\section{模型的检验}
+\subsection{能量与力}
+对保守力场，原子受力由能量对坐标的负梯度给出。
+\begin{equation}
+  \mathbf{F}_i=-\nabla_i E
+\end{equation}
+\subsection{独立验证}
+对具有相近能量的构型，可进一步检验力的大小与方向。表~1 列出了两个常见的验证目标。
+% Replace example-image-a with a local graphic in a real manuscript.
+\ChemFigure[55mm]{example-image-a}{示例图。}{An illustrative figure.}
+\end{ChemColumns}
+\begin{ChemTable}{两类物理量的检验}{Testing two physical quantities}
+\begin{tabularx}{\linewidth}{@{}lXX@{}}\toprule
+物理量 & 计算方法 & 验证目标\\\midrule
+能量 & 计算构型之间的能量差 & 构型排序\\
+力 & 对原子坐标求导 & 分量的方向与大小\\\bottomrule
+\end{tabularx}
+\end{ChemTable}
+\begin{ChemColumns}
+\section{结语}
+报告模型误差时，应列出参考计算的条件及测试集的选取方式。
+\end{ChemColumns}
+\ChemThanks{感谢参与示例校阅的读者。}
+\ChemReferences
+\ChemEnglish{Reproducible data are essential for testing chemical models. We use the relation between potential energy and atomic forces to distinguish fitting from independent validation and to illustrate how figures, tables, and citations appear in this template.}{computational chemistry, potential energy, atomic forces}
+\ChemTOC{example-image-a}
+\end{document}
